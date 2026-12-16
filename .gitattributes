@@ -1,0 +1,13 @@
+# Normalise line endings: LF in the repository and working tree for all text files.
+* text=auto eol=lf
+
+# Windows scripts need CRLF to run correctly.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary files are never converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.jar binary

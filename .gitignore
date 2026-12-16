@@ -1,0 +1,19 @@
+# Build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and private data: never commit
+*.log
+private/
+
+# Local settings and secrets
+.env
+.env.*
