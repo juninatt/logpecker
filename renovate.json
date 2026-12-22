@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver",
+    ":semanticCommits"
+  ],
+  "timezone": "Europe/Stockholm",
+  "schedule": ["before 8am on monday"],
+  "minimumReleaseAge": "7 days",
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "SpotBugs and its Maven plugin are released together",
+      "matchPackageNames": ["com.github.spotbugs:**"],
+      "groupName": "spotbugs"
+    },
+    {
+      "description": "A new Java version is chosen by hand and changed in the pom and CI together",
+      "matchDatasources": ["java-version"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
