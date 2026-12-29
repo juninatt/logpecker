@@ -1,7 +1,6 @@
 package io.github.juninatt.logpecker.analysis;
 
 import io.github.juninatt.logpecker.batch.Batch;
-import java.math.BigDecimal;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,8 +12,7 @@ import java.util.Queue;
  */
 public final class FakeAnalyser implements Analyser {
 
-  private static final AnalysisResult NOTHING_FOUND =
-      new AnalysisResult(List.of(), new Usage(0, 0, BigDecimal.ZERO));
+  private static final AnalysisResult NOTHING_FOUND = new AnalysisResult(List.of(), Usage.NONE);
 
   private final Queue<Analyser> answers = new ArrayDeque<>();
   private final List<Batch> batches = new ArrayList<>();

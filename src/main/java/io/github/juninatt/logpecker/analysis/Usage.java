@@ -1,5 +1,6 @@
 package io.github.juninatt.logpecker.analysis;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
@@ -9,7 +10,11 @@ import java.math.BigDecimal;
  * @param outputTokens all tokens received
  * @param costUsd the total cost in US dollars
  */
-public record Usage(long inputTokens, long outputTokens, BigDecimal costUsd) {
+public record Usage(long inputTokens, long outputTokens, BigDecimal costUsd)
+    implements Serializable {
+
+  /** Nothing consumed. */
+  public static final Usage NONE = new Usage(0, 0, BigDecimal.ZERO);
 
   /** Rejects negative amounts, which would make a cost limit unreliable. */
   public Usage {
